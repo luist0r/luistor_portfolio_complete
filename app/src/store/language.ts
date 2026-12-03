@@ -59,30 +59,68 @@ export const translations = {
       urban_desc: "Urban Intelligence"
     },
     experience: {
-      title: "ALTRUISTIC EXPERIENCE",
-      subtitle: "PROFESSIONAL TRACK RECORD & LEADERSHIP",
+      title: "PROFESSIONAL EXPERIENCE",
+      subtitle: "TRACK RECORD, NEWEST FIRST",
       table: {
-        role: "Role / Project",
-        company: "Company",
+        role: "Role",
+        company: "Organization",
         period: "Period",
         location: "Location"
       },
-      roles: {
-        manager: "General Manager",
-        founder: "Founder & Curator",
-        impact: "Social Impact Lead",
-        organic: "Founder & Leader",
-        advisor: "Political Advisor"
-      },
-      descriptions: {
-        manager: "Designed and implemented local economic development and sustainable agriculture programs, improving productivity and climate resilience for 700+ direct beneficiaries.",
-        founder: "Led the Jalapa Hub during a critical growth phase, scaling local impact projects and strengthening the community of young leaders.",
-        impact: "Executed large-scale community development and social welfare projects across Guatemala, focusing on measurable operational efficiency in education and economic empowerment.",
-        organic: "Built and led a team introducing organic agricultural practices across Jalapa, Jutiapa, and Santa Rosa.",
-        advisor: "Designed and implemented political communication and positioning strategies at the regional level, increasing voter intention by 35%."
-      },
+      jobs: [
+        {
+          role: "Founder & General Manager",
+          company: "FUDESOL (non-profit)",
+          period: "2025 – Present",
+          location: "Guatemala",
+          desc: "Founded and leads the non-profit foundation behind his social-impact work: local economic development and sustainable agriculture programs that improve productivity and climate resilience for 700+ direct beneficiaries."
+        },
+        {
+          role: "Municipal Consultant",
+          company: "Municipal governments",
+          period: "2015 – 2021",
+          location: "Guatemala",
+          desc: "Advised municipalities on planning and executing community development and social welfare projects, with a focus on measurable operational efficiency in education and economic empowerment."
+        },
+        {
+          role: "Advisor",
+          company: "Congress of the Republic of Guatemala",
+          period: "2010 – 2015",
+          location: "Guatemala City",
+          desc: "Advised on political communication and positioning; designed regional strategies that raised voter intention by 35%."
+        }
+      ],
+      ventures_title: "LEADERSHIP & VENTURES",
+      ventures: [
+        {
+          role: "Founder",
+          company: "PlusPlan",
+          period: "2019 – Present",
+          desc: "Strategy, data and technology consultancy; operates GT-INTEL and drone-based territorial analysis."
+        },
+        {
+          role: "Founder & Leader",
+          company: "Fuds Organic",
+          period: "2020 – Present",
+          desc: "Team that introduced organic farming practices in Jalapa, Jutiapa and Santa Rosa."
+        },
+        {
+          role: "Founding Curator",
+          company: "Global Shapers Community (World Economic Forum), Jalapa Hub",
+          period: "2022",
+          desc: "Founded the Jalapa Hub and built its community of young leaders around local impact projects."
+        }
+      ],
       education: "EDUCATION",
-      competencies: "COMPETENCIES"
+      education_items: [
+        "Universidad Rafael Landívar – B.A. International Relations and Political Science (2011)",
+        "Universidad Complutense de Madrid – Strategic Political Communication Seminar (2019)",
+        "University of Michigan – Successful Negotiation (2024)",
+        "Georgetown University – Innovation & Leadership (2024)",
+        "MIT Professional Education – Digital Transformation (2025)"
+      ],
+      competencies: "COMPETENCIES",
+      competency_items: ["Strategy", "Operations", "Public Policy", "Economic Development", "Territorial Intelligence", "Data Analysis", "AI Productivity", "Negotiation", "Partnerships"]
     },
     process: {
       title: "STRATEGIC",
@@ -181,30 +219,68 @@ export const translations = {
       urban_desc: "Inteligencia Urbana"
     },
     experience: {
-      title: "EXPERIENCIA ALTRUISTA",
-      subtitle: "TRAYECTORIA PROFESIONAL Y LIDERAZGO",
+      title: "EXPERIENCIA PROFESIONAL",
+      subtitle: "TRAYECTORIA, DE LO MÁS RECIENTE A LO MÁS ANTIGUO",
       table: {
-        role: "Rol / Proyecto",
-        company: "Empresa",
+        role: "Rol",
+        company: "Organización",
         period: "Período",
         location: "Ubicación"
       },
-      roles: {
-        manager: "Gerente General",
-        founder: "Fundador y Curador",
-        impact: "Líder de Impacto Social",
-        organic: "Fundador y Líder",
-        advisor: "Asesor Político"
-      },
-      descriptions: {
-        manager: "Diseñó e implementó programas de desarrollo económico local y agricultura sostenible, mejorando la productividad y resiliencia climática para más de 700 beneficiarios directos.",
-        founder: "Lideró el Hub de Jalapa durante una fase crítica de crecimiento, escalando proyectos de impacto local y fortaleciendo la comunidad de jóvenes líderes.",
-        impact: "Ejecutó proyectos de bienestar social y desarrollo comunitario a gran escala en toda Guatemala, con un enfoque en la eficiencia operativa medible para el empoderamiento económico.",
-        organic: "Construyó y lideró un equipo introduciendo prácticas agrícolas orgánicas en Jalapa, Jutiapa y Santa Rosa.",
-        advisor: "Diseñó e implementó estrategias regionales de comunicación y posicionamiento político, incrementando la intención de voto en un 35%."
-      },
+      jobs: [
+        {
+          role: "Fundador y Gerente General",
+          company: "FUDESOL (sin fines de lucro)",
+          period: "2025 – Actualidad",
+          location: "Guatemala",
+          desc: "Fundó y dirige la fundación sin fines de lucro detrás de su trabajo de impacto social: programas de desarrollo económico local y agricultura sostenible que mejoran la productividad y la resiliencia climática de más de 700 beneficiarios directos."
+        },
+        {
+          role: "Consultor Municipal",
+          company: "Gobiernos municipales",
+          period: "2015 – 2021",
+          location: "Guatemala",
+          desc: "Asesoró a municipalidades en la planificación y ejecución de proyectos de desarrollo comunitario y bienestar social, con foco en eficiencia operativa medible en educación y empoderamiento económico."
+        },
+        {
+          role: "Asesor",
+          company: "Congreso de la República de Guatemala",
+          period: "2010 – 2015",
+          location: "Ciudad de Guatemala",
+          desc: "Asesoró en comunicación y posicionamiento político; diseñó estrategias regionales que elevaron la intención de voto en un 35%."
+        }
+      ],
+      ventures_title: "LIDERAZGO Y EMPRENDIMIENTOS",
+      ventures: [
+        {
+          role: "Fundador",
+          company: "PlusPlan",
+          period: "2019 – Actualidad",
+          desc: "Consultora de estrategia, datos y tecnología; opera GT-INTEL y el análisis territorial con drones."
+        },
+        {
+          role: "Fundador y Líder",
+          company: "Fuds Organic",
+          period: "2020 – Actualidad",
+          desc: "Equipo que introdujo prácticas agrícolas orgánicas en Jalapa, Jutiapa y Santa Rosa."
+        },
+        {
+          role: "Curador Fundador",
+          company: "Global Shapers Community (Foro Económico Mundial), Hub Jalapa",
+          period: "2022",
+          desc: "Fundó el Hub de Jalapa y formó su comunidad de jóvenes líderes alrededor de proyectos de impacto local."
+        }
+      ],
       education: "EDUCACIÓN",
-      competencies: "COMPETENCIAS"
+      education_items: [
+        "Universidad Rafael Landívar – Licenciatura en Relaciones Internacionales y Ciencia Política (2011)",
+        "Universidad Complutense de Madrid – Seminario de Comunicación Política Estratégica (2019)",
+        "Universidad de Michigan – Negociación Exitosa (2024)",
+        "Universidad de Georgetown – Innovación y Liderazgo (2024)",
+        "MIT Professional Education – Transformación Digital (2025)"
+      ],
+      competencies: "COMPETENCIAS",
+      competency_items: ["Estrategia", "Operaciones", "Políticas Públicas", "Desarrollo Económico", "Inteligencia Territorial", "Análisis de Datos", "Productividad con IA", "Negociación", "Alianzas"]
     },
     process: {
       title: "PROCESO",
