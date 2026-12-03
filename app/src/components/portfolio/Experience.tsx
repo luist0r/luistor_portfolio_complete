@@ -6,44 +6,6 @@ export const PortfolioExperience = () => {
   const { language } = useLanguage();
   const t = translations[language].experience;
 
-  const experiences = [
-    {
-      role: t.roles.manager,
-      company: "FUDESOL",
-      location: "Guatemala",
-      period: "2015 – Present",
-      desc: t.descriptions.manager
-    },
-    {
-      role: t.roles.founder,
-      company: "Global Shapers Community (WEF)",
-      location: "Jalapa, Guatemala",
-      period: "2022 – 2023",
-      desc: t.descriptions.founder
-    },
-    {
-      role: t.roles.impact,
-      company: "Altruism & Community Development",
-      location: "Guatemala",
-      period: "2015 – Present",
-      desc: t.descriptions.impact
-    },
-    {
-      role: t.roles.organic,
-      company: "Fuds Organic",
-      location: "Guatemala",
-      period: "2020 – Present",
-      desc: t.descriptions.organic
-    },
-    {
-      role: t.roles.advisor,
-      company: "National Level",
-      location: "Guatemala",
-      period: "2010 – 2011",
-      desc: t.descriptions.advisor
-    }
-  ]
-
   return (
     <section id="experience" className="py-24 px-6 md:px-12 bg-white">
       <div className="container mx-auto">
@@ -77,9 +39,9 @@ export const PortfolioExperience = () => {
               </tr>
             </thead>
             <tbody className="font-inter">
-              {experiences.map((exp, idx) => (
+              {t.jobs.map((exp, idx) => (
                 <React.Fragment key={idx}>
-                  <tr className="border-t-[3px] border-black hover:bg-[#F9FF00] transition-colors cursor-pointer group">
+                  <tr className="border-t-[3px] border-black hover:bg-[#F9FF00] transition-colors">
                     <td className="p-6 border-r-[3px] border-black font-bold text-lg">{exp.role}</td>
                     <td className="p-6 border-r-[3px] border-black font-bold">{exp.company}</td>
                     <td className="p-6 border-r-[3px] border-black whitespace-nowrap">{exp.period}</td>
@@ -99,6 +61,26 @@ export const PortfolioExperience = () => {
           </table>
         </motion.div>
 
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="mt-12"
+        >
+          <h3 className="text-3xl font-black mb-6 font-oswald uppercase">{t.ventures_title}</h3>
+          <div className="grid md:grid-cols-3 border-[3px] border-black">
+            {t.ventures.map((v, idx) => (
+              <div key={idx} className="p-6 border-b-[3px] md:border-b-0 md:border-r-[3px] last:border-0 border-black hover:bg-[#F9FF00] transition-colors">
+                <div className="font-oswald text-sm font-bold uppercase tracking-widest text-[#FF0004]">{v.period}</div>
+                <div className="font-oswald text-2xl font-black uppercase mt-2">{v.company}</div>
+                <div className="font-inter font-bold mt-1">{v.role}</div>
+                <p className="font-inter text-gray-700 mt-3 leading-relaxed">{v.desc}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
         <div className="grid md:grid-cols-2 mt-12 gap-8">
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
@@ -109,10 +91,9 @@ export const PortfolioExperience = () => {
           >
             <h3 className="text-3xl font-black mb-4 font-oswald uppercase">{t.education}</h3>
             <ul className="space-y-4 font-inter font-bold">
-              <li>MIT Professional Education – Digital Transformation (2025)</li>
-              <li>Georgetown University – Innovation & Leadership (2024)</li>
-              <li>University of Michigan – Successful Negotiation (2024)</li>
-              <li>Universidad Rafael Landívar – B.A. International Relations (2011)</li>
+              {t.education_items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
             </ul>
           </motion.div>
           <motion.div 
@@ -124,7 +105,7 @@ export const PortfolioExperience = () => {
           >
             <h3 className="text-3xl font-black mb-4 font-oswald uppercase">{t.competencies}</h3>
             <div className="flex flex-wrap gap-2">
-              {["Strategy", "Operations", "Public Policy", "Economic Development", "Data Analysis", "AI Productivity", "Negotiation", "Partnerships"].map((skill, i) => (
+              {t.competency_items.map((skill, i) => (
                 <span key={i} className="border-[3px] border-black bg-white text-black px-3 py-1 font-oswald font-bold uppercase text-sm">
                   {skill}
                 </span>
