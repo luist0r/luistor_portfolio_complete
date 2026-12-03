@@ -106,9 +106,9 @@ export const translations = {
         },
         {
           role: "Founding Curator",
-          company: "Global Shapers Community (World Economic Forum), Jalapa Hub",
+          company: "Global Shapers · Jalapa",
           period: "2022",
-          desc: "Founded the Jalapa Hub and built its community of young leaders around local impact projects."
+          desc: "Founded the Jalapa Hub of the World Economic Forum's Global Shapers Community and built its community of young leaders around local impact projects."
         }
       ],
       education: "EDUCATION",
@@ -266,9 +266,9 @@ export const translations = {
         },
         {
           role: "Curador Fundador",
-          company: "Global Shapers Community (Foro Económico Mundial), Hub Jalapa",
+          company: "Global Shapers · Jalapa",
           period: "2022",
-          desc: "Fundó el Hub de Jalapa y formó su comunidad de jóvenes líderes alrededor de proyectos de impacto local."
+          desc: "Fundó el Hub de Jalapa de la Global Shapers Community del Foro Económico Mundial y formó su comunidad de jóvenes líderes alrededor de proyectos de impacto local."
         }
       ],
       education: "EDUCACIÓN",
