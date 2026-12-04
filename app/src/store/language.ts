@@ -71,14 +71,14 @@ export const translations = {
         {
           role: "Founder & General Manager",
           company: "FUDESOL (non-profit)",
-          period: "2025 – Present",
+          period: "2015 – Present",
           location: "Guatemala",
-          desc: "Founded and leads the non-profit foundation behind his social-impact work: local economic development and sustainable agriculture programs that improve productivity and climate resilience for 700+ direct beneficiaries."
+          desc: "Founded and leads the non-profit foundation behind his social-impact work, started as volunteer work in 2015 alongside his municipal consulting and formally incorporated in 2025: local economic development and sustainable agriculture programs that improve productivity and climate resilience for 700+ direct beneficiaries."
         },
         {
           role: "Municipal Consultant",
           company: "Municipal governments",
-          period: "2015 – 2021",
+          period: "2015 – 2020",
           location: "Guatemala",
           desc: "Advised municipalities on planning and executing community development and social welfare projects, with a focus on measurable operational efficiency in education and economic empowerment."
         },
@@ -116,7 +116,7 @@ export const translations = {
         "Universidad Rafael Landívar – B.A. International Relations and Political Science (2011)",
         "Universidad Complutense de Madrid – Strategic Political Communication Seminar (2019)",
         "University of Michigan – Successful Negotiation (2024)",
-        "Georgetown University – Innovation & Leadership (2024)",
+        "Georgetown University – Latin America Leadership Program (2025)",
         "MIT Professional Education – Digital Transformation (2025)"
       ],
       competencies: "COMPETENCIES",
@@ -231,14 +231,14 @@ export const translations = {
         {
           role: "Fundador y Gerente General",
           company: "FUDESOL (sin fines de lucro)",
-          period: "2025 – Actualidad",
+          period: "2015 – Actualidad",
           location: "Guatemala",
-          desc: "Fundó y dirige la fundación sin fines de lucro detrás de su trabajo de impacto social: programas de desarrollo económico local y agricultura sostenible que mejoran la productividad y la resiliencia climática de más de 700 beneficiarios directos."
+          desc: "Fundó y dirige la fundación sin fines de lucro detrás de su trabajo de impacto social, iniciada como voluntariado en 2015 en paralelo a la consultoría municipal y constituida formalmente en 2025: programas de desarrollo económico local y agricultura sostenible que mejoran la productividad y la resiliencia climática de más de 700 beneficiarios directos."
         },
         {
           role: "Consultor Municipal",
           company: "Gobiernos municipales",
-          period: "2015 – 2021",
+          period: "2015 – 2020",
           location: "Guatemala",
           desc: "Asesoró a municipalidades en la planificación y ejecución de proyectos de desarrollo comunitario y bienestar social, con foco en eficiencia operativa medible en educación y empoderamiento económico."
         },
@@ -276,7 +276,7 @@ export const translations = {
         "Universidad Rafael Landívar – Licenciatura en Relaciones Internacionales y Ciencia Política (2011)",
         "Universidad Complutense de Madrid – Seminario de Comunicación Política Estratégica (2019)",
         "Universidad de Michigan – Negociación Exitosa (2024)",
-        "Universidad de Georgetown – Innovación y Liderazgo (2024)",
+        "Universidad de Georgetown – Programa de Liderazgo para América Latina (2025)",
         "MIT Professional Education – Transformación Digital (2025)"
       ],
       competencies: "COMPETENCIAS",
