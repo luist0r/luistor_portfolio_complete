@@ -152,11 +152,15 @@ export const translations = {
       items: {
         plus_plan: {
           tag: "STRATEGY, DATA & TECHNOLOGY",
-          desc: "Political and strategic consulting firm in Guatemala for candidates, local governments and companies. It operates GT-INTEL and drone-based territorial analysis."
+          desc: "Political and strategic consulting firm in Guatemala for candidates, local governments and companies. It operates GT-INTEL, FlowWorld and drone-based territorial analysis."
         },
         gt_intel: {
           tag: "TERRITORIAL INTELLIGENCE",
           desc: "Territorial intelligence platform for Guatemala built on public sources: risk by department, digital conversation and the electoral map, every data point with its source and time. Operated by PlusPlan."
+        },
+        flowworld: {
+          tag: "GLOBAL INTELLIGENCE",
+          desc: "Global geopolitical intelligence platform: a world tension index across four pillars (geopolitics, economy, military, technology), AI-explained shifts between countries and exposure chains from event to company to bottleneck to the countries at risk. Built for PlusPlan's consulting."
         },
         mision_arg: {
           tag: "URBAN LAB & TECH HUB",
@@ -312,11 +316,15 @@ export const translations = {
       items: {
         plus_plan: {
           tag: "ESTRATEGIA, DATOS Y TECNOLOGÍA",
-          desc: "Consultora de asesoría política y estratégica en Guatemala para candidatos, gobiernos locales y empresas. Opera GT-INTEL y el análisis territorial con drones."
+          desc: "Consultora de asesoría política y estratégica en Guatemala para candidatos, gobiernos locales y empresas. Opera GT-INTEL, FlowWorld y el análisis territorial con drones."
         },
         gt_intel: {
           tag: "INTELIGENCIA TERRITORIAL",
           desc: "Plataforma de inteligencia territorial de Guatemala con fuentes públicas: riesgo por departamento, conversación digital y mapa electoral, cada dato con su fuente y su hora. La opera PlusPlan."
+        },
+        flowworld: {
+          tag: "INTELIGENCIA GLOBAL",
+          desc: "Plataforma de inteligencia geopolítica global: índice de tensión mundial en cuatro pilares (geopolítico, económico, militar y tecnológico), cambios entre países explicados con IA y cadenas de exposición de evento a empresa, cuello de botella y países en riesgo. Herramienta de consultoría de PlusPlan."
         },
         mision_arg: {
           tag: "LABORATORIO URBANO Y HUB TECNOLÓGICO",
