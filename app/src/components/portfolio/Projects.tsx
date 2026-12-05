@@ -5,6 +5,7 @@ import { motion } from "framer-motion"
 // Import images to ensure Vite processes them correctly
 import plus_plan from "@/assets/projects/plus_plan.webp"
 import gt_intel from "@/assets/projects/gt_intel.webp"
+import flowworld from "@/assets/projects/flowworld.webp"
 import mision_argentina from "@/assets/projects/mision_argentina.webp"
 import fuds_organic from "@/assets/projects/fuds_organic.webp"
 import gpt_fusion from "@/assets/projects/gpt_fusion.webp"
@@ -38,7 +39,16 @@ export const PortfolioProjects = () => {
       image: gt_intel,
       color: "bg-black",
       text: "text-white",
-      link: "https://plusplan.app/gt-intel/"
+      link: "https://gt-in.web.app/"
+    },
+    {
+      title: "FlowWorld",
+      tag: t.items.flowworld.tag,
+      desc: t.items.flowworld.desc,
+      image: flowworld,
+      color: "bg-[#FF0004]",
+      text: "text-white",
+      link: "https://flowworld.web.app/"
     },
     {
       title: "Misión Argentina",
@@ -98,7 +108,7 @@ export const PortfolioProjects = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className={`group border-[3px] border-white -m-[1.5px] overflow-hidden flex flex-col ${project.color} ${project.text || 'text-black'}`}
+              className={`group border-[3px] border-white -m-[1.5px] overflow-hidden flex flex-col ${project.color} ${project.text || 'text-black'} ${projects.length % 2 === 1 && idx === projects.length - 1 ? 'md:col-span-2' : ''}`}
             >
               <div className="relative h-[300px] overflow-hidden border-b-[3px] border-white">
                 <img
