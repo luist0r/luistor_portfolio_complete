@@ -85,7 +85,7 @@ export const PortfolioProjects = () => {
   ]
 
   return (
-    <section id="projects" className="py-24 px-6 md:px-12 bg-black text-white">
+    <section id="projects" className="overflow-x-clip py-24 px-6 md:px-12 bg-black text-white">
       <div className="container mx-auto">
         <motion.div 
           initial={{ opacity: 0, y: 50 }}
@@ -94,7 +94,7 @@ export const PortfolioProjects = () => {
           transition={{ duration: 0.8 }}
           className="mb-16"
         >
-          <h2 className="text-5xl md:text-7xl font-black mb-4 inline-block bg-[#F9FF00] text-black px-4 py-2 font-oswald uppercase">
+          <h2 className="text-[min(10vw,48px)] md:text-7xl leading-none font-black mb-4 inline-block bg-[#F9FF00] text-black px-4 py-2 font-oswald uppercase">
             {t.title}
           </h2>
           <p className="font-inter text-xl mt-4 font-bold text-white opacity-80 uppercase tracking-widest">{t.subtitle}</p>

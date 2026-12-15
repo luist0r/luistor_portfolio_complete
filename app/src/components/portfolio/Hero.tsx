@@ -14,9 +14,9 @@ export const PortfolioHero = () => {
             initial={{ opacity: 0, x: -100 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="lg:col-span-7 p-8 md:p-16 bg-white border-b-[3px] lg:border-b-0 lg:border-r-[3px] border-black"
+            className="lg:col-span-7 min-w-0 [container-type:inline-size] p-5 sm:p-8 md:p-12 xl:p-16 bg-white border-b-[3px] lg:border-b-0 lg:border-r-[3px] border-black"
           >
-            <h1 className="text-6xl md:text-8xl lg:text-[110px] font-black mb-8 leading-[0.9] tracking-tighter font-oswald uppercase">
+            <h1 className="text-[min(19cqw,110px)] font-black mb-8 leading-[0.9] tracking-tighter font-oswald uppercase">
               <span className="sr-only">Luis Torres — </span>
               {t.driving} <br />
               <span className="text-[#FF0004]">{t.scalable}</span><br />
@@ -39,7 +39,7 @@ export const PortfolioHero = () => {
             initial={{ opacity: 0, scale: 1.1 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, ease: "easeOut" }}
-            className="lg:col-span-5 relative min-h-[500px] bg-[#F9FF00] border-[3px] border-black overflow-hidden"
+            className="lg:col-span-5 min-w-0 relative min-h-[500px] bg-[#F9FF00] border-[3px] border-black overflow-hidden"
           >
             {/* YouTube Short Embed with Brutalist Filters */}
             <div className="absolute inset-0 z-0 opacity-80 grayscale contrast-125 brightness-75">
