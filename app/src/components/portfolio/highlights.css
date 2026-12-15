@@ -35,14 +35,13 @@
   outline: 3px solid red;
   outline-offset: 3px;
 }
-#highlights :is(button, figcaption, .story-meta, .story-links) {
+#highlights :is(button, .story-meta, .story-links) {
   font:
     700 16px/1.2 Oswald,
     sans-serif;
   text-transform: uppercase;
 }
-#highlights .cover img,
-#highlights figure img {
+#highlights .cover img {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -87,59 +86,51 @@
   text-decoration: none;
   background: #f9ff00;
 }
-#highlights .geneva,
-#highlights .field-stories {
+#highlights .features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 3px solid #111;
+  border-bottom: 0;
+}
+#highlights #global-shapers img {
+  object-position: 50% 16%;
+}
+#highlights #huertos img {
+  object-position: 50% 44%;
+}
+#highlights .features .visit .cover {
+  aspect-ratio: 1.35;
+}
+#highlights .features .info {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+#highlights .features p {
+  flex: 1;
+}
+#highlights .washington {
   display: grid;
   grid-template-columns: 35% 1fr;
   border: 3px solid #111;
 }
-#highlights .geneva {
-  border-bottom: 0;
-}
-#highlights .geneva > div,
-#highlights .field-stories article,
+#highlights .washington > div,
 #highlights .voices {
   padding: clamp(18px, 2.3vw, 34px);
 }
-#highlights .geneva > div:first-child {
+#highlights .washington > div:first-child {
+  background: #111;
+  color: white;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: #111;
-  color: white;
 }
-#highlights .geneva b {
+#highlights .washington b {
   background: #f9ff00;
   color: #111;
 }
-#highlights .geneva h3 {
+#highlights .washington h3 {
   margin-bottom: 0;
-}
-#highlights .geneva a:first-child {
-  background: white;
-}
-#highlights .geneva a:first-child:hover {
-  background: #f9ff00;
-}
-#highlights figure {
-  position: relative;
-  border-right: 3px solid #111;
-  background: #111;
-}
-#highlights figure img {
-  filter: grayscale(1);
-}
-#highlights figcaption {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
-  background: white;
-  padding: 7px 10px;
-  font-size: 13px;
-}
-#highlights .field-stories article:first-child {
-  background: #f6f6f5;
-  border-bottom: 3px solid #111;
 }
 #highlights .voices {
   background: #121212;
@@ -171,19 +162,9 @@
   text-decoration: underline;
 }
 @media (max-width: 860px) {
-  #highlights .geneva,
-  #highlights .field-stories,
+  #highlights .washington,
   #highlights .voices {
     grid-template-columns: 1fr;
-  }
-  #highlights figure {
-    height: 40vw;
-    min-height: 205px;
-    border: 0;
-    border-bottom: 3px solid black;
-  }
-  #highlights figure img {
-    object-position: center 40%;
   }
   #highlights h2 {
     font-size: clamp(28px, 6vw, 42px);
@@ -363,14 +344,16 @@ body:has(#highlights dialog[open]) {
   overflow: hidden;
 }
 @media (max-width: 950px) and (min-width: 721px) {
-  #highlights .visits {
+  #highlights .visits,
+  #highlights .features {
     display: block;
   }
   #highlights .visit {
     display: grid;
     grid-template-columns: 40% auto;
   }
-  #highlights .visit .cover {
+  #highlights .visit .cover,
+  #highlights .features .visit .cover {
     height: 100%;
     min-height: 215px;
     border-bottom: none;
@@ -383,7 +366,8 @@ body:has(#highlights dialog[open]) {
   }
 }
 @media (max-width: 720px) {
-  #highlights .visits {
+  #highlights .visits,
+  #highlights .features {
     display: block;
   }
   #highlights .visit + .visit {
@@ -396,7 +380,8 @@ body:has(#highlights dialog[open]) {
   #highlights .visit h3 {
     font-size: 29px;
   }
-  #highlights .visit .cover {
+  #highlights .visit .cover,
+  #highlights .features .visit .cover {
     aspect-ratio: 1.23;
   }
   #highlights .visit p {

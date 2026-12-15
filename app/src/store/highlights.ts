@@ -1,3 +1,8 @@
+import shapers from "@/assets/highlights/global-shapers.webp";
+import forumGeneva from "@/assets/highlights/forum-geneva.webp";
+import huertos from "@/assets/highlights/huertos.webp";
+import riego from "@/assets/highlights/riego.webp";
+import ejote from "@/assets/highlights/ejote.webp";
 import parliament_flags from "@/assets/highlights/parliament-flags.webp";
 import parliament from "@/assets/highlights/parliament.webp";
 import parliament_exhibit from "@/assets/highlights/parliament-exhibit.webp";
@@ -137,7 +142,20 @@ export const highlights = {
       },
     ],
     geneva: {
-      year: 2022,
+      id: "global-shapers",
+      date: "2022-09-04",
+      photos: [
+        {
+          src: shapers,
+          caption: "Luis Torres en el encuentro de Global Shapers en Ginebra.",
+          dated: true,
+        },
+        {
+          src: forumGeneva,
+          caption: "Frente al emblema del Foro Económico Mundial, en Suiza.",
+          dated: true,
+        },
+      ],
       place: "Ginebra, Suiza",
       title: "Global Shapers en Ginebra",
       body: "Como curador fundador del hub de Jalapa, participé en un encuentro de Global Shapers en Ginebra. Conversé con líderes de otros países sobre cómo organizar proyectos en nuestras comunidades. También visité el Palacio de las Naciones, sede de la ONU en Ginebra.",
@@ -153,14 +171,44 @@ export const highlights = {
       ],
     },
     garden: {
-      year: 2024,
+      id: "huertos",
+      date: "2024",
+      photos: [
+        {
+          src: huertos,
+          caption:
+            "Agricultores preparan los surcos para la siembra. Foto de FUDESOL.",
+          dated: false,
+        },
+        {
+          src: riego,
+          caption:
+            "Instalación del sistema de riego en una parcela. Foto de FUDESOL.",
+          dated: false,
+        },
+        {
+          src: ejote,
+          caption: "Cosecha de ejote francés. Foto de FUDESOL.",
+          dated: false,
+        },
+        {
+          src: fudesol,
+          caption:
+            "Dron junto a una parcela de cultivo en Guatemala. Foto de FUDESOL.",
+          dated: false,
+        },
+      ],
       place: "Guatemala",
       title: "Huertos Comunitarios",
-      body: "Con FUDESOL impulsé huertos en Jalapa, Jutiapa y Santa Rosa. Trabajamos con las comunidades para adaptar los cultivos a los cambios del clima y mejorar la alimentación de las familias. El proyecto recibió el Premio Nacional de Innovación 2024 en la categoría de Desarrollo.",
+      body: "Con FUDESOL impulsé huertos en Jalapa, Jutiapa y Santa Rosa para mejorar la alimentación de las familias. En el Corredor Seco, FUDESOL combina el riego por goteo con cubiertas sobre el suelo para conservar la humedad. Huertos Comunitarios recibió el Premio Nacional de Innovación 2024 en la categoría de Desarrollo.",
       links: [
         {
           label: "Ver el premio",
           url: "https://pni.senacyt.gob.gt/index.php/historico?catid=9&id=21&view=article",
+        },
+        {
+          label: "Conocer FUDESOL",
+          url: "https://fudesol.web.app/",
         },
         {
           label: "Ver publicación",
@@ -211,11 +259,6 @@ export const highlights = {
           url: "https://www.instagram.com/luist0r/reel/DgK0reyRRQG/",
         },
       ],
-    },
-    field: {
-      src: fudesol,
-      caption: "Archivo de FUDESOL",
-      alt: "Un dron frente a una parcela cultivada en Guatemala",
     },
   },
   en: {
@@ -343,7 +386,20 @@ export const highlights = {
       },
     ],
     geneva: {
-      year: 2022,
+      id: "global-shapers",
+      date: "2022-09-04",
+      photos: [
+        {
+          src: shapers,
+          caption: "Luis Torres at the Global Shapers gathering in Geneva.",
+          dated: true,
+        },
+        {
+          src: forumGeneva,
+          caption: "Outside the World Economic Forum in Switzerland.",
+          dated: true,
+        },
+      ],
       place: "Geneva, Switzerland",
       title: "Global Shapers in Geneva",
       body: "As founding curator of the Jalapa Hub, I took part in a Global Shapers gathering in Geneva. I exchanged ideas with leaders from other countries about turning conversations into projects in our communities. During the trip I also visited the Palais des Nations, home of the United Nations Office at Geneva.",
@@ -359,14 +415,43 @@ export const highlights = {
       ],
     },
     garden: {
-      year: 2024,
+      id: "huertos",
+      date: "2024",
+      photos: [
+        {
+          src: huertos,
+          caption: "Farmers prepare rows for planting. Photo by FUDESOL.",
+          dated: false,
+        },
+        {
+          src: riego,
+          caption:
+            "Setting up irrigation lines in the field. Photo by FUDESOL.",
+          dated: false,
+        },
+        {
+          src: ejote,
+          caption: "Freshly harvested French beans. Photo by FUDESOL.",
+          dated: false,
+        },
+        {
+          src: fudesol,
+          caption:
+            "A drone beside a cultivated field in Guatemala. Photo by FUDESOL.",
+          dated: false,
+        },
+      ],
       place: "Guatemala",
       title: "Community gardens",
-      body: "With FUDESOL, I helped develop community gardens in Jalapa, Jutiapa and Santa Rosa. We worked with local families to adapt farming practices to a changing climate and improve nutrition. The project won Guatemala’s 2024 National Innovation Award in the Development category.",
+      body: "With FUDESOL, I helped start community gardens in Jalapa, Jutiapa and Santa Rosa to improve family nutrition. In Guatemala’s Dry Corridor, FUDESOL combines drip irrigation with mulch to retain moisture in the soil. Community Gardens won Guatemala’s 2024 National Innovation Award in the Development category.",
       links: [
         {
           label: "View the award",
           url: "https://pni.senacyt.gob.gt/index.php/historico?catid=9&id=21&view=article",
+        },
+        {
+          label: "Explore FUDESOL",
+          url: "https://fudesol.web.app/",
         },
         {
           label: "View post",
@@ -417,11 +502,6 @@ export const highlights = {
           url: "https://www.instagram.com/luist0r/reel/DgK0reyRRQG/",
         },
       ],
-    },
-    field: {
-      src: fudesol,
-      caption: "FUDESOL archive",
-      alt: "A drone beside a cultivated field in Guatemala",
     },
   },
 };
