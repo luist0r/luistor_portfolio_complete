@@ -7,7 +7,7 @@ export const PortfolioExperience = () => {
   const t = translations[language].experience;
 
   return (
-    <section id="experience" className="py-24 px-6 md:px-12 bg-white">
+    <section id="experience" className="overflow-x-clip py-24 px-6 md:px-12 bg-white">
       <div className="container mx-auto">
         <motion.div 
           initial={{ opacity: 0, x: -50 }}
@@ -16,7 +16,7 @@ export const PortfolioExperience = () => {
           transition={{ duration: 0.8 }}
           className="mb-16"
         >
-          <h2 className="text-5xl md:text-7xl font-black mb-4 inline-block bg-black text-white px-4 py-2 font-oswald uppercase">
+          <h2 className="text-[min(10vw,48px)] md:text-7xl leading-none font-black mb-4 inline-block bg-black text-white px-4 py-2 font-oswald uppercase">
             {t.title}
           </h2>
           <p className="font-inter text-xl mt-4 font-bold text-black">{t.subtitle}</p>

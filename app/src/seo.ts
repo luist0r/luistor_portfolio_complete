@@ -127,5 +127,11 @@ export function applyHead(lang: Language) {
   set('meta[property="og:description"]', "content", seo.description);
   set('meta[property="og:locale"]', "content", seo.locale);
   set('meta[property="og:image"]', "content", ogImage(lang));
+  set('meta[property="og:locale:alternate"]', "content", translations[lang === "es" ? "en" : "es"].seo.locale);
+  set('meta[property="og:image:alt"]', "content", `Luis Torres — ${seo.jobTitle}`);
   set('meta[name="twitter:image"]', "content", ogImage(lang));
+  set('meta[name="twitter:title"]', "content", seo.title);
+  set('meta[name="twitter:description"]', "content", seo.description);
+  const schema = document.querySelector('script[type="application/ld+json"]');
+  if (schema) schema.textContent = JSON.stringify(structuredData(lang)).replace(/</g, "\\u003c");
 }

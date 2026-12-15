@@ -20,12 +20,12 @@ export function saveLanguagePreference(lang: Language) {
 // The language lives in the URL (/ = English, /es/ = Spanish) so each version
 // can be indexed separately and linked with hreflang.
 export function useLanguage() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
 
   const setLanguage = (lang: Language) => {
     saveLanguagePreference(lang);
-    navigate(languagePath(lang));
+    navigate({ pathname: languagePath(lang), search, hash });
   };
 
   return { language: languageFromPath(pathname), setLanguage };

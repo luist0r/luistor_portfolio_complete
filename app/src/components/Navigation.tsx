@@ -1,14 +1,18 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router";
+import { useState, useEffect, useSyncExternalStore } from "react";
+import { Link, useLocation } from "react-router";
 import { Menu, X, Globe } from "lucide-react";
 import { useLanguage, translations, languagePath } from "@/store/language";
 
+const subscribe = () => () => {};
 const CONTACT_URL = "https://heydrop.me/luist0r";
 
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { language, setLanguage } = useLanguage();
+  const { search, hash } = useLocation();
+  // Static HTML has no visitor-specific query or fragment during hydration.
+  const suffix = useSyncExternalStore(subscribe, () => search + hash, () => "");
   const t = translations[language].nav;
   const otherLanguage = language === "en" ? "es" : "en";
   const languageLabel =
@@ -43,7 +47,7 @@ export function Navigation() {
 
   return (
     <nav
-      aria-label="Main"
+      aria-label={language === "es" ? "Principal" : "Main"}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled || menuOpen
           ? "bg-white border-b-[3px] border-black"
@@ -75,7 +79,7 @@ export function Navigation() {
           </div>
           <div className="col-span-3 flex items-center justify-end px-6 gap-3 bg-white">
             <a
-              href={languagePath(otherLanguage)}
+              href={languagePath(otherLanguage) + suffix}
               hrefLang={otherLanguage}
               onClick={switchLanguage}
               aria-label={languageLabel}
@@ -83,7 +87,7 @@ export function Navigation() {
               className="flex items-center gap-2 font-oswald text-sm font-bold uppercase hover:text-[#FF0004] transition-colors px-3 py-2 border-[2px] border-black bg-white"
             >
               <Globe size={16} aria-hidden="true" />
-              {language.toUpperCase()}
+              {otherLanguage.toUpperCase()}
             </a>
             <a
               href={CONTACT_URL}
@@ -105,19 +109,21 @@ export function Navigation() {
           </Link>
           <div className="flex items-center gap-4">
             <a
-              href={languagePath(otherLanguage)}
+              href={languagePath(otherLanguage) + suffix}
               hrefLang={otherLanguage}
               onClick={switchLanguage}
               aria-label={languageLabel}
               className="flex items-center gap-2 font-oswald text-xs font-bold uppercase border-[2px] border-black px-2 py-1 bg-[#F9FF00]"
             >
               <Globe size={14} aria-hidden="true" />
-              {language.toUpperCase()}
+              {otherLanguage.toUpperCase()}
             </a>
             <button
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-label={language === "es"
+                ? (menuOpen ? "Cerrar menú" : "Abrir menú")
+                : (menuOpen ? "Close menu" : "Open menu")}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
             >
@@ -132,11 +138,10 @@ export function Navigation() {
             id="mobile-menu"
             className="md:hidden bg-white border-t-[3px] border-black animate-in slide-in-from-top duration-300"
           >
-            {navItems.map((item) => (
+            {navItems.filter((item) => !item.external).map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                {...(item.external ? externalProps : {})}
                 onClick={() => setMenuOpen(false)}
                 className="block w-full text-left px-6 py-6 border-b-[3px] border-black font-oswald text-2xl font-black uppercase tracking-tight hover:bg-[#F9FF00] transition-colors"
               >
@@ -145,7 +150,8 @@ export function Navigation() {
             ))}
             <div className="p-6 bg-[#F9FF00]">
               <a
-                href="#contact"
+                href={CONTACT_URL}
+                {...externalProps}
                 onClick={() => setMenuOpen(false)}
                 className="btn-brutal btn-brutal-black w-full py-4 text-xl block text-center uppercase font-black"
               >

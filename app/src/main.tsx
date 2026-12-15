@@ -21,7 +21,7 @@ function preferredLanguageRedirect() {
         .toLowerCase()
         .startsWith("es");
   if (!prefersSpanish) return false;
-  window.history.replaceState(null, "", languagePath("es") + window.location.hash);
+  window.history.replaceState(null, "", languagePath("es") + window.location.search + window.location.hash);
   return true;
 }
 
