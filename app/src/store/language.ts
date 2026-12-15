@@ -42,6 +42,7 @@ export const translations = {
     nav: {
       intro: "INTRO",
       experience: "EXPERIENCE",
+      highlights: "HIGHLIGHTS",
       projects: "PROJECTS",
       process: "PROCESS",
       contact: "CONTACT"
@@ -206,6 +207,7 @@ export const translations = {
     nav: {
       intro: "INICIO",
       experience: "EXPERIENCIA",
+      highlights: "TRAYECTORIA",
       projects: "PROYECTOS",
       process: "PROCESO",
       contact: "CONTACTO"

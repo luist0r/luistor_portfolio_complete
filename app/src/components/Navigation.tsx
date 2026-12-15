@@ -29,9 +29,9 @@ export function Navigation() {
   const navItems = [
     { label: t.intro, href: "#hero" },
     { label: t.experience, href: "#experience" },
+    { label: t.highlights, href: "#highlights" },
     { label: t.projects, href: "#projects" },
     { label: t.process, href: "#process" },
-    { label: t.contact, href: CONTACT_URL, external: true },
   ];
 
   const externalProps = {
@@ -56,7 +56,7 @@ export function Navigation() {
     >
       <div className="w-full">
         {/* Desktop Nav */}
-        <div className="hidden md:grid grid-cols-12">
+        <div className="hidden lg:grid grid-cols-12">
           <div className="col-span-2 border-r-[3px] border-black px-6 py-4 flex items-center bg-white">
             <Link
               to={languagePath(language)}
@@ -70,8 +70,7 @@ export function Navigation() {
               <a
                 key={item.href}
                 href={item.href}
-                {...(item.external ? externalProps : {})}
-                className="flex-1 border-r-[3px] border-black px-4 py-4 font-oswald text-sm font-semibold uppercase tracking-wide hover:bg-[#F9FF00] transition-colors text-center"
+                className="flex-1 border-r-[3px] border-black px-2 py-4 font-oswald text-sm font-semibold uppercase tracking-wide hover:bg-[#F9FF00] transition-colors text-center"
               >
                 {item.label}
               </a>
@@ -100,7 +99,7 @@ export function Navigation() {
         </div>
 
         {/* Mobile Nav */}
-        <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white">
+        <div className="lg:hidden flex items-center justify-between px-4 py-3 bg-white">
           <Link
             to={languagePath(language)}
             className="font-oswald text-xl font-bold tracking-tight uppercase"
@@ -136,9 +135,9 @@ export function Navigation() {
         {menuOpen && (
           <div
             id="mobile-menu"
-            className="md:hidden bg-white border-t-[3px] border-black animate-in slide-in-from-top duration-300"
+            className="lg:hidden max-h-[calc(100dvh-60px)] overflow-y-auto bg-white border-t-[3px] border-black animate-in slide-in-from-top duration-300"
           >
-            {navItems.filter((item) => !item.external).map((item) => (
+            {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}

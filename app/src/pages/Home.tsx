@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Highlights } from "@/components/portfolio/Highlights";
 import { Navigation } from "@/components/Navigation";
 import { PortfolioHero } from "@/components/portfolio/Hero";
 import { PortfolioExperience } from "@/components/portfolio/Experience";
@@ -22,6 +23,7 @@ export default function Home() {
       <main>
         <PortfolioHero />
         <PortfolioExperience />
+        <Highlights />
         <PortfolioProcess />
         <PortfolioProjects />
         <PortfolioContact />
@@ -46,6 +48,7 @@ export default function Home() {
               {[
                 { label: t.nav.projects, id: "projects" },
                 { label: t.nav.experience, id: "experience" },
+                { label: t.nav.highlights, id: "highlights" },
                 { label: t.nav.process, id: "process" },
                 { label: t.nav.contact, id: "contact", isExternal: true },
               ].map(
