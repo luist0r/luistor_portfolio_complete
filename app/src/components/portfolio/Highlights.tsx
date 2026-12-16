@@ -67,7 +67,7 @@ export function Highlights() {
       photos.push({
         src: item.extra,
         title,
-        caption,
+        caption: "extraCaption" in item ? item.extraCaption[language] : caption,
         date: item.date,
         dated: true,
       });

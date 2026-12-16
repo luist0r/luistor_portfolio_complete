@@ -15,21 +15,31 @@ export const meetings = [
     date: "2025-11-10",
     y: 12,
     extra: null,
-    es: ["Georgetown Americas Institute", "The Americas and the World Forum."],
-    en: ["Georgetown Americas Institute", "The Americas and the World Forum."],
+    es: [
+      "Simon Johnson",
+      "Economista del MIT y premio Nobel de Economía 2024.",
+    ],
+    en: [
+      "Simon Johnson",
+      "MIT economist and 2024 Nobel laureate in economics.",
+    ],
   },
   {
     src: dc8,
     date: "2025-11-10",
     y: 27,
     extra: dc9,
+    extraCaption: {
+      es: "Conversando con Moisés Naím en Georgetown.",
+      en: "In conversation with Moisés Naím at Georgetown.",
+    },
     es: [
-      "Economía e instituciones",
-      "El foro reunió a líderes de la región, entre ellos el expresidente de México Ernesto Zedillo.",
+      "Moisés Naím",
+      "Economista y escritor. Moderó el diálogo de cierre del foro de Georgetown.",
     ],
     en: [
-      "Economics and institutions",
-      "The forum brought together regional leaders including former Mexican president Ernesto Zedillo.",
+      "Moisés Naím",
+      "Economist and author. He moderated the closing discussion at the Georgetown forum.",
     ],
   },
   {
@@ -37,14 +47,8 @@ export const meetings = [
     date: "2025-11-10",
     y: 24,
     extra: null,
-    es: [
-      "Diálogo sobre América Latina",
-      "Moisés Naím moderó la conversación de cierre sobre geopolítica y comercio.",
-    ],
-    en: [
-      "Dialogue on Latin America",
-      "Moisés Naím moderated the closing discussion on geopolitics and trade.",
-    ],
+    es: ["Ernesto Zedillo", "Expresidente de México (1994–2000)."],
+    en: ["Ernesto Zedillo", "Former president of Mexico (1994–2000)."],
   },
   {
     src: dc10,
@@ -79,8 +83,14 @@ export const meetings = [
     date: "2026-11-05",
     y: 48,
     extra: null,
-    es: ["Derechos humanos", "Con un exdirector de Human Rights Watch."],
-    en: ["Human rights", "With a former director of Human Rights Watch."],
+    es: [
+      "José Miguel Vivanco",
+      "Exdirector de la División de las Américas de Human Rights Watch.",
+    ],
+    en: [
+      "José Miguel Vivanco",
+      "Former Americas director at Human Rights Watch.",
+    ],
   },
   {
     src: dc1,
@@ -112,7 +122,7 @@ export const meetings = [
     date: "2026-11-07",
     y: 29,
     extra: null,
-    es: ["LALP Alumni", "Encuentro de egresados en Georgetown."],
-    en: ["LALP Alumni", "Alumni gathering at Georgetown."],
+    es: ["Alec Oxenford", "Embajador de Argentina en Estados Unidos."],
+    en: ["Alec Oxenford", "Argentina’s ambassador to the United States."],
   },
 ] as const;
