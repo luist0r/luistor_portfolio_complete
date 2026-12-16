@@ -41,12 +41,6 @@
     sans-serif;
   text-transform: uppercase;
 }
-#highlights .cover img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 #highlights dialog {
   margin: auto;
 }
@@ -85,29 +79,6 @@
   border: 2px solid #111;
   text-decoration: none;
   background: #f9ff00;
-}
-#highlights .features {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border: 3px solid #111;
-  border-bottom: 0;
-}
-#highlights #global-shapers img {
-  object-position: 50% 16%;
-}
-#highlights #huertos img {
-  object-position: 50% 44%;
-}
-#highlights .features .visit .cover {
-  aspect-ratio: 1.35;
-}
-#highlights .features .info {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-}
-#highlights .features p {
-  flex: 1;
 }
 #highlights .washington {
   display: grid;
@@ -182,110 +153,6 @@
     flex-direction: column;
   }
 }
-#highlights .visits {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 3px solid #111;
-  border-bottom: 0;
-}
-#highlights .visit {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  background: white;
-}
-#highlights .visit + .visit {
-  border-left: 3px solid #111;
-}
-#highlights .visit .cover {
-  border: 0;
-  border-bottom: 3px solid #111;
-  position: relative;
-  display: block;
-  background: #171717;
-  width: 100%;
-  padding: 0;
-  aspect-ratio: 1.2;
-  isolation: isolate;
-  overflow: hidden;
-}
-#highlights .cover img {
-  inset: 0;
-  object-position: 50% 50%;
-  filter: none;
-  transition: transform 0.33s;
-}
-#highlights .cover:hover img {
-  transform: scale(1.035);
-}
-#highlights .visit:nth-child(2) img {
-  object-position: 50% 53%;
-}
-#highlights .visit:nth-child(3) img {
-  object-position: center top;
-}
-#highlights .visit .num {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  background: #111;
-  color: white;
-  padding: 8px 11px;
-  font-size: 14px;
-}
-#highlights .num svg {
-  height: 16px;
-  width: 16px;
-  color: #f9ff00;
-}
-#highlights .visit .date {
-  position: absolute;
-  top: 0;
-  left: 0;
-  background: #f9ff00;
-  color: black;
-  padding: 8px 13px;
-  font-size: 17px;
-  letter-spacing: 0.03em;
-}
-#highlights .visit .info {
-  padding: clamp(16px, 1.8vw, 27px);
-  flex: 1;
-}
-#highlights .visit .where {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font:
-    700 14px/1.25 Oswald,
-    sans-serif;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-#highlights .visit .where:before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  background: #ff0004;
-}
-#highlights .visit h3 {
-  font-size: clamp(25px, 2.15vw, 33px);
-  line-height: 1.13;
-  margin: 12px 0;
-}
-#highlights .visit p {
-  font-size: 15px;
-  margin: 0;
-}
-#highlights .visit .read {
-  font: 700 15px Oswald;
-  display: inline-block;
-  margin-top: 1em;
-  text-transform: uppercase;
-}
 #highlights dialog {
   padding: 0;
   color: white;
@@ -343,53 +210,7 @@
 body:has(#highlights dialog[open]) {
   overflow: hidden;
 }
-@media (max-width: 950px) and (min-width: 721px) {
-  #highlights .visits,
-  #highlights .features {
-    display: block;
-  }
-  #highlights .visit {
-    display: grid;
-    grid-template-columns: 40% auto;
-  }
-  #highlights .visit .cover,
-  #highlights .features .visit .cover {
-    height: 100%;
-    min-height: 215px;
-    border-bottom: none;
-    border-right: 3px solid #111;
-    aspect-ratio: auto;
-  }
-  #highlights .visit + .visit {
-    border-left: none;
-    border-top: 3px solid #111;
-  }
-}
 @media (max-width: 720px) {
-  #highlights .visits,
-  #highlights .features {
-    display: block;
-  }
-  #highlights .visit + .visit {
-    border-left: none;
-    border-top: 3px solid #111;
-  }
-  #highlights .visit .info {
-    padding: 21px;
-  }
-  #highlights .visit h3 {
-    font-size: 29px;
-  }
-  #highlights .visit .cover,
-  #highlights .features .visit .cover {
-    aspect-ratio: 1.23;
-  }
-  #highlights .visit p {
-    font-size: 16px;
-  }
-  #highlights .visit .where {
-    font-size: 14px;
-  }
   #highlights dialog .bar,
   #highlights dialog .foot {
     padding: 10px;
@@ -405,45 +226,4 @@ body:has(#highlights dialog[open]) {
     width: 40px;
     height: 40px;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  #highlights .cover img {
-    transition: none;
-  }
-}
-@media (min-width: 951px) {
-  #highlights .visit:nth-child(3n + 1) {
-    border-left: 0;
-  }
-  #highlights .visit:nth-child(n + 4) {
-    border-top: 3px solid #111;
-  }
-  #highlights .visit .info {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-  }
-  #highlights .visit .info p {
-    flex: 1;
-  }
-}
-#highlights .visit:nth-child(4) img {
-  object-position: 50% 29%;
-}
-#highlights .visit:nth-child(5) img {
-  object-position: 50% 80%;
-}
-#highlights .visit:nth-child(6) img {
-  object-position: 50% 49%;
-}
-#highlights .visit .read {
-  padding: 5px 0;
-  text-underline-offset: 5px;
-}
-#highlights .visit .read:hover {
-  color: #b00000;
-}
-#highlights .cover:focus-visible {
-  outline-offset: -5px;
-  z-index: 1;
 }

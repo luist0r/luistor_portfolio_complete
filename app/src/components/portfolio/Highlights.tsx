@@ -1,7 +1,7 @@
-import { Meetings } from "./Meetings";
+import { GalleryRow, type GalleryCard } from "./Meetings";
 import { meetings } from "@/store/meetings";
 import { useRef, useState } from "react";
-import { ArrowUpRight, ArrowLeft, ArrowRight, Maximize, X } from "lucide-react";
+import { ArrowUpRight, ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useLanguage } from "@/store/language";
 import { highlights } from "@/store/highlights";
 import "./highlights.css";
@@ -50,28 +50,36 @@ export function Highlights() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
   const start = useRef(0);
-  const features = [t.geneva, t.garden];
-  const photos = [...t.visits, ...features].flatMap(v =>
+  const latestFirst = (a: GalleryCard, b: GalleryCard) =>
+    b.date.localeCompare(a.date);
+  const washington: GalleryCard[] = meetings
+    .map(item => {
+      const [title, body] = item[language];
+      const pictures: GalleryCard["photos"] = [
+        { src: item.src, caption: body, dated: true },
+      ];
+      if (item.extra)
+        pictures.push({
+          src: item.extra,
+          caption: "extraCaption" in item ? item.extraCaption[language] : body,
+          dated: true,
+        });
+      return { title, body, date: item.date, y: item.y, photos: pictures };
+    })
+    .reverse()
+    .sort(latestFirst);
+  const visits: GalleryCard[] = [
+    t.garden,
+    t.geneva,
+    ...t.visits
+      .slice()
+      .reverse()
+      .map(v => ({ ...v, links: v.reference ? [v.reference] : [] })),
+  ];
+  visits.sort(latestFirst);
+  const photos = [...washington, ...visits].flatMap(v =>
     v.photos.map(p => ({ ...p, title: v.title, date: p.dated ? v.date : null }))
   );
-  for (const item of meetings) {
-    const [title, caption] = item[language];
-    photos.push({
-      src: item.src,
-      title,
-      caption,
-      date: item.date,
-      dated: true,
-    });
-    if (item.extra)
-      photos.push({
-        src: item.extra,
-        title,
-        caption: "extraCaption" in item ? item.extraCaption[language] : caption,
-        date: item.date,
-        dated: true,
-      });
-  }
   const openPhoto = (src: string) => {
     setIndex(photos.findIndex(p => p.src === src));
     dialog.current?.showModal();
@@ -89,94 +97,40 @@ export function Highlights() {
       : "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec";
     return [Number(day), months.split(" ")[Number(month) - 1], year].join(" ");
   };
-  const renderCover = (
-    v: (typeof t.visits)[number] | (typeof features)[number]
-  ) => {
-    const count = v.photos.length;
-    const label = es
-      ? count === 1
-        ? "Ver foto"
-        : "Ver " + count + " fotos"
-      : count === 1
-        ? "View photo"
-        : "View " + count + " photos";
-    const cover = v.photos[0];
-    return (
-      <button
-        type="button"
-        className="cover"
-        aria-haspopup="dialog"
-        aria-label={label + " · " + v.title}
-        onClick={() => openPhoto(cover.src)}
-      >
-        <img
-          src={cover.src}
-          loading="lazy"
-          decoding="async"
-          alt={cover.caption}
-        />
-        <time className="date" dateTime={v.date}>
-          {date(v.date)}
-        </time>
-        <span className="num">
-          <Maximize aria-hidden="true" />
-          {label}
-        </span>
-      </button>
-    );
+  const shared = {
+    language,
+    open: openPhoto,
+    formatDate: date,
+    renderLinks: (links: Story["links"]) => <StoryLinks links={links} />,
   };
   return (
     <section id="highlights" aria-labelledby="highlights-title">
       <h2 id="highlights-title">
         {t.title} <mark>{t.accent}</mark>
       </h2>
-      <div className="visits">
-        {t.visits.map(v => {
-          return (
-            <article className="visit" key={v.photos[0].src}>
-              {renderCover(v)}
-              <div className="info">
-                <div className="where">{v.place}</div>
-                <h3>{v.title}</h3>
-                <p>{v.body}</p>
-                {v.reference && (
-                  <a
-                    className="read"
-                    href={v.reference.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {v.reference.label}{" "}
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="inline-block align-text-bottom"
-                      size={17}
-                    />
-                  </a>
-                )}
-              </div>
-            </article>
-          );
-        })}
-      </div>
-      <div className="features">
-        {features.map(story => (
-          <article className="visit" key={story.id} id={story.id}>
-            {renderCover(story)}
-            <div className="info">
-              <div className="where">{story.place}</div>
-              <h3>{story.title}</h3>
-              <p>{story.body}</p>
-              <StoryLinks links={story.links} />
-            </div>
-          </article>
-        ))}
-      </div>
+      <GalleryRow
+        {...shared}
+        id="encuentros"
+        title={es ? "Encuentros en Washington" : "Meetings in Washington"}
+        kicker="Georgetown · 2026–2025"
+        items={washington}
+      />
+      <GalleryRow
+        {...shared}
+        id="visitas"
+        title={es ? "Proyectos y visitas" : "Projects and visits"}
+        kicker={
+          es
+            ? "Guatemala y Europa · 2024–2020"
+            : "Guatemala and Europe · 2024–2020"
+        }
+        items={visits}
+      />
       <article className="washington">
         <StoryHeading story={t.washington} />
         <StoryBody story={t.washington} />
       </article>
-      <Meetings language={language} open={openPhoto} />
+
       <article className="voices">
         <div>
           <StoryHeading story={t.interviews} />

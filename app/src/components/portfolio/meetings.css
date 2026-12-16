@@ -1,6 +1,6 @@
-#encuentros {
+.gallery-row {
   border: 3px solid #111;
-  border-top: 0;
+  border-bottom: 0;
 }
 .meeting-header,
 .meeting-controls {
@@ -18,7 +18,7 @@
     sans-serif;
   text-transform: uppercase;
 }
-#encuentros h3 {
+.gallery-row h3 {
   margin: 5px 0 0;
   font-size: clamp(27px, 3vw, 40px);
 }
@@ -55,6 +55,7 @@
   min-width: 0;
 }
 .meeting-photo {
+  display: block;
   position: relative;
   width: 100%;
   aspect-ratio: 4/5;
@@ -93,7 +94,8 @@
   font-size: 23px;
   line-height: 1.14;
 }
-.meeting-text > span {
+.meeting-card p {
+  padding: 0 15px 16px;
   font:
     400 14px/1.4 Inter,
     sans-serif;
@@ -104,7 +106,7 @@
   text-decoration-color: #ed2618;
   text-underline-offset: 4px;
 }
-#highlights .meeting-card:focus-visible {
+#highlights .meeting-card button:focus-visible {
   outline-offset: -4px;
 }
 @media (max-width: 960px) {
@@ -132,4 +134,34 @@
   .meeting-controls span {
     margin-right: auto;
   }
+}
+
+.meeting-card button {
+  width: 100%;
+  text-align: left;
+}
+.meeting-photo.paired {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+  background: black;
+}
+.meeting-photo.paired img {
+  position: static;
+  min-height: 0;
+}
+#highlights .meeting-card .story-links {
+  margin-top: auto;
+  padding: 0 15px 18px;
+  gap: 12px;
+  font-size: 14px;
+}
+#highlights .meeting-card .story-links a:first-child {
+  padding: 8px 10px;
+}
+.meeting-track {
+  scroll-padding-inline-start: 0;
+}
+.meeting-card {
+  scroll-margin-top: 80px;
 }

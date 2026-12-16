@@ -62,6 +62,7 @@ export const highlights = {
       },
       {
         title: "Connected Places Catapult",
+        paired: true,
         body: "Me reuní con el equipo de Connected Places Catapult, un centro británico de innovación en ciudades y transporte. En la presentación conocí a responsables de desarrollo internacional y de apoyo a pequeñas y medianas empresas.",
         place: "Reino Unido",
         reference: null,
@@ -307,6 +308,7 @@ export const highlights = {
       },
       {
         title: "Connected Places Catapult",
+        paired: true,
         body: "I met with the team at Connected Places Catapult, a UK innovation centre for cities and transport. The presentation introduced the leads for international development and support for small and medium-sized businesses.",
         place: "United Kingdom",
         reference: null,
