@@ -1,0 +1,135 @@
+#encuentros {
+  border: 3px solid #111;
+  border-top: 0;
+}
+.meeting-header,
+.meeting-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.meeting-header {
+  padding: 22px;
+  background: #f9ff00;
+  flex-wrap: wrap;
+  font:
+    700 15px Oswald,
+    sans-serif;
+  text-transform: uppercase;
+}
+#encuentros h3 {
+  margin: 5px 0 0;
+  font-size: clamp(27px, 3vw, 40px);
+}
+.meeting-controls button {
+  background: #111;
+  color: white;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.meeting-controls button:disabled {
+  opacity: 0.38;
+}
+.meeting-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 9px) / 4);
+  gap: 3px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  background: #111;
+  border-top: 3px solid black;
+  scrollbar-color: #f9ff00 black;
+  scrollbar-width: thin;
+}
+.meeting-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: white;
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.meeting-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  background: #eee;
+  overflow: hidden;
+  border-bottom: 3px solid black;
+}
+.meeting-photo img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.meeting-photo > span {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: #111;
+  color: white;
+  padding: 7px 10px;
+  display: flex;
+  gap: 7px;
+}
+.meeting-photo svg {
+  color: #f9ff00;
+}
+.meeting-text {
+  display: grid;
+  gap: 7px;
+  padding: 15px;
+}
+.meeting-text time {
+  font-size: 14px;
+}
+.meeting-text strong {
+  font-size: 23px;
+  line-height: 1.14;
+}
+.meeting-text > span {
+  font:
+    400 14px/1.4 Inter,
+    sans-serif;
+  text-transform: none;
+}
+.meeting-card:hover .meeting-text strong {
+  text-decoration: underline;
+  text-decoration-color: #ed2618;
+  text-underline-offset: 4px;
+}
+#highlights .meeting-card:focus-visible {
+  outline-offset: -4px;
+}
+@media (max-width: 960px) {
+  .meeting-track {
+    grid-auto-columns: calc((100% - 6px) / 3);
+  }
+}
+@media (max-width: 720px) {
+  .meeting-track {
+    grid-auto-columns: 46%;
+  }
+}
+@media (max-width: 520px) {
+  .meeting-track {
+    grid-auto-columns: 84%;
+  }
+  .meeting-header {
+    padding: 16px;
+  }
+  .meeting-controls {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 9px;
+  }
+  .meeting-controls span {
+    margin-right: auto;
+  }
+}

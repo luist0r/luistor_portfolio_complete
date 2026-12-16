@@ -1,3 +1,5 @@
+import { Meetings } from "./Meetings";
+import { meetings } from "@/store/meetings";
 import { useRef, useState } from "react";
 import { ArrowUpRight, ArrowLeft, ArrowRight, Maximize, X } from "lucide-react";
 import { useLanguage } from "@/store/language";
@@ -52,6 +54,28 @@ export function Highlights() {
   const photos = [...t.visits, ...features].flatMap(v =>
     v.photos.map(p => ({ ...p, title: v.title, date: p.dated ? v.date : null }))
   );
+  for (const item of meetings) {
+    const [title, caption] = item[language];
+    photos.push({
+      src: item.src,
+      title,
+      caption,
+      date: item.date,
+      dated: true,
+    });
+    if (item.extra)
+      photos.push({
+        src: item.extra,
+        title,
+        caption,
+        date: item.date,
+        dated: true,
+      });
+  }
+  const openPhoto = (src: string) => {
+    setIndex(photos.findIndex(p => p.src === src));
+    dialog.current?.showModal();
+  };
   const current = index === null ? null : photos[index];
   const step = (dx: number) =>
     setIndex(i =>
@@ -83,10 +107,7 @@ export function Highlights() {
         className="cover"
         aria-haspopup="dialog"
         aria-label={label + " · " + v.title}
-        onClick={() => {
-          setIndex(photos.findIndex(p => p.src === cover.src));
-          dialog.current?.showModal();
-        }}
+        onClick={() => openPhoto(cover.src)}
       >
         <img
           src={cover.src}
@@ -155,6 +176,7 @@ export function Highlights() {
         <StoryHeading story={t.washington} />
         <StoryBody story={t.washington} />
       </article>
+      <Meetings language={language} open={openPhoto} />
       <article className="voices">
         <div>
           <StoryHeading story={t.interviews} />
